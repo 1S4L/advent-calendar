@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1430">
+<title>Город твоих чудес</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="loader"><i></i></div>
+
+  <section id="intro" class="screen">
+    <div id="iw" class="sc">
+      <img id="iwin" alt="" draggable="false">
+      <canvas id="snowc"></canvas>
+      <img id="ball" alt="" draggable="false">
+      <button id="go" aria-label="Войти в город"><i></i></button>
+    </div>
+    <canvas id="parts"></canvas>
+    <div id="itext"></div>
+    <div id="rub">Проведите пальцем по стеклу</div>
+    <img id="pano" alt="" draggable="false">
+    <button id="skip" class="txtbtn">Пропустить</button>
+  </section>
+
+  <section id="map" class="screen">
+    <img id="mbg" alt="" draggable="false">
+    <div id="mvp"><div id="mwrap"><img id="mimg" alt="" draggable="false"><canvas id="msnow"></canvas></div></div>
+    <div id="mtitle">Город твоих чудес</div>
+    <div id="mcap">Каждый день открывается новый домик</div>
+    <button id="nymap" class="nybtn" hidden>С Новым годом!</button>
+  </section>
+
+  <section id="fac" class="screen">
+    <img id="fbg" alt="" draggable="false">
+    <div id="fsc" class="sc"><img id="fc" alt="" draggable="false"><img id="fo" alt="" draggable="false"><div id="plq"></div><div id="door"></div></div>
+    <button class="back" data-back="map" aria-label="Назад"></button>
+  </section>
+
+  <section id="shop" class="screen">
+    <div id="ssc" class="sc">
+      <img id="sint" alt="" draggable="false">
+      <div id="sbox"></div>
+      <div id="sglow"></div>
+      <img id="sorn" class="orn" alt="" draggable="false">
+      <div id="env"><div class="evp"><svg viewBox="0 0 200 140"><defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e8c7"/><stop offset="1" stop-color="#e2c993"/></linearGradient></defs><rect x="4" y="10" width="192" height="126" rx="6" fill="url(#eg)" stroke="#c9953f" stroke-width="2"/><path d="M6 134 L100 76 L194 134" fill="none" stroke="#c9953f" stroke-width="1.5" opacity=".7"/><path d="M6 12 L100 80" stroke="#c9953f" stroke-width="1.5" opacity=".6"/><path d="M194 12 L100 80" stroke="#c9953f" stroke-width="1.5" opacity=".6"/></svg><div class="flap"><svg viewBox="0 0 200 90"><path d="M4 10 Q4 4 10 4 L190 4 Q196 4 196 10 L100 84 Z" fill="#f1dfb9" stroke="#c9953f" stroke-width="2"/></svg></div><div class="seal"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#7a1730" stroke="#4d0c1d" stroke-width="2"/><path d="M20 28 C8 19 12 11 17 13 C19 14 20 16 20 16 C20 16 21 14 23 13 C28 11 32 19 20 28Z" fill="#d9a950"/></svg></div></div></div>
+    </div>
+    <div id="sframe"><div id="fimgs"></div><img id="sorn2" class="orn" alt="" draggable="false"></div>
+    <div id="scard"><h3></h3><p></p><small></small></div>
+    <button class="back" data-back="fac" aria-label="Назад"></button>
+  </section>
+
+  <section id="letter" class="screen">
+    <div id="paper"><div id="ptext"></div><button id="ptake" class="goldbtn">Забрать конверт</button><button id="pclose" class="txtbtn dark">Закрыть</button></div>
+  </section>
+
+  <section id="tree" class="screen">
+    <img id="tbg" alt="" draggable="false">
+    <div id="tsc" class="sc"><img id="timg" alt="" draggable="false"><div id="tglow"></div><div id="tlayer"></div></div>
+    <div id="tplq"></div>
+    <div id="ttray"></div>
+    <button id="nytree" class="nybtn" hidden>С Новым годом!</button>
+    <button class="back" data-back="map" aria-label="Назад"></button>
+  </section>
+
+  <section id="chest" class="screen">
+    <img id="cbg" alt="" draggable="false">
+    <div id="csc" class="sc"><img id="cimg" alt="" draggable="false"><div id="ccells"></div></div>
+    <div id="ccard"><h3></h3><b></b><p></p></div>
+    <button class="back" id="cclose" aria-label="Закрыть"></button>
+  </section>
+
+  <section id="fin" class="screen">
+    <canvas id="fw"></canvas>
+    <div id="fbox"></div>
+    <div id="fcard"><h3></h3><div id="ftext"></div></div>
+    <div id="fhint">Нажмите на подарок</div>
+    <button class="back" id="fclose" aria-label="Назад"></button>
+  </section>
+
+  <button id="cbtn" aria-label="Шкатулка"><span class="cimg"></span><b id="ccount">0</b></button>
+  <div id="toast"></div>
+</div>
+<script src="texts.js"></script>
+<script src="assets/boxes/meta.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
